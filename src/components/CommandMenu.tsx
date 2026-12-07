@@ -64,7 +64,7 @@ export function CommandMenu({ open, onOpenChange, toggleTheme }: { open: boolean
             <div className="flex items-center gap-3 border-b border-rule px-4">
               <Search className="size-5 text-slate" aria-hidden />
               <input
-                autoFocus={window.matchMedia('(pointer: fine)').matches}
+                autoFocus={typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onKeyDown={(e) => {
