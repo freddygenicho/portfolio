@@ -19,7 +19,8 @@ export function useReducedMotion() {
   return reduced
 }
 
-type ScrollTo = (target: string | number) => void
+export type ScrollOptions = { offset?: number; duration?: number; linear?: boolean; immediate?: boolean; onComplete?: () => void }
+type ScrollTo = (target: string | number, opts?: ScrollOptions) => void
 const ScrollCtx = createContext<ScrollTo>(() => {})
 export const useScrollTo = () => useContext(ScrollCtx)
 
@@ -42,14 +43,23 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const scrollTo: ScrollTo = (target) => {
+  const scrollTo: ScrollTo = (target, opts = {}) => {
     const lenis = lenisRef.current
+    const offset = opts.offset ?? -72
     if (lenis) {
-      lenis.scrollTo(target, { offset: -72 })
+      lenis.scrollTo(target, {
+        offset,
+        duration: opts.duration,
+        immediate: opts.immediate,
+        easing: opts.linear ? (t: number) => t : undefined,
+        onComplete: opts.onComplete,
+      })
     } else if (typeof target === 'number') {
-      window.scrollTo({ top: target })
+      window.scrollTo({ top: target + offset })
+      opts.onComplete?.()
     } else {
       document.querySelector(target)?.scrollIntoView()
+      opts.onComplete?.()
     }
   }
 

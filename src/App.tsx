@@ -7,6 +7,7 @@ import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
 import { Simulations } from './components/Simulations'
+import { Story } from './components/Story'
 import { Contact } from './components/Contact'
 import { CommandMenu } from './components/CommandMenu'
 
@@ -46,6 +47,7 @@ export default function App() {
       <Nav dark={dark} toggleTheme={toggleTheme} openMenu={() => setMenu(true)} />
       <main>
         <Hero />
+        <Story />
         <div className="border-t border-rule">
           <About />
         </div>

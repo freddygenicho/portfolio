@@ -1,28 +1,24 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ArrowDown, Mail, MapPin } from 'lucide-react'
-import { RouteSimulator } from './RouteSimulator'
 import { prefersReducedMotion, useScrollTo } from '../lib/smooth'
 import { contact } from '../data'
-import { homeFibre } from '../flows'
 
 gsap.registerPlugin(SplitText)
 
 export function Hero() {
   const root = useRef<HTMLDivElement>(null)
-  const [ready, setReady] = useState(false)
   const scrollTo = useScrollTo()
 
-  // The page's one orchestrated moment: the name assembles, then the route runs.
+  // The name assembles on load; the story below carries the rest.
   useLayoutEffect(() => {
     if (prefersReducedMotion()) {
-      setReady(true)
       return
     }
     const ctx = gsap.context(() => {
       const split = SplitText.create('.hero-name', { type: 'chars', mask: 'chars' })
-      const tl = gsap.timeline({ onComplete: () => setReady(true) })
+      const tl = gsap.timeline()
       tl.from(split.chars, { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.025 })
         .from('.hero-fade', { opacity: 0, y: 14, duration: 0.6, ease: 'power2.out', stagger: 0.08 }, '-=0.45')
     }, root)
@@ -59,9 +55,6 @@ export function Hero() {
       <p className="hero-fade mt-5 inline-flex items-center gap-1.5 text-sm text-slate">
         <MapPin className="size-4" aria-hidden /> Nairobi, Kenya (GMT+3). Open to remote, hybrid and on-site roles.
       </p>
-      <div className="hero-fade mt-12">
-        <RouteSimulator flow={homeFibre} autoPlay={ready} />
-      </div>
     </div>
   )
 }

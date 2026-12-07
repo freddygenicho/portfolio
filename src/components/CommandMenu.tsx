@@ -17,7 +17,7 @@ export function CommandMenu({ open, onOpenChange, toggleTheme }: { open: boolean
   const actions: Action[] = useMemo(() => {
     const go = (h: string) => () => scrollTo(h)
     return [
-      { id: 'top', label: 'Run the payment route', hint: 'Section', Icon: Sparkles, run: go('#top') },
+      { id: 'story', label: 'Follow one payment', hint: 'Story', Icon: Sparkles, run: go('#story') },
       { id: 'about', label: 'About', hint: 'Section', Icon: User, run: go('#about') },
       { id: 'experience', label: 'Experience', hint: 'Section', Icon: Briefcase, run: go('#experience') },
       { id: 'projects', label: 'Selected projects', hint: 'Section', Icon: FolderOpen, run: go('#projects') },
