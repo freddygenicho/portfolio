@@ -9,6 +9,7 @@ const links = [
   ['#about', 'About'],
   ['#experience', 'Experience'],
   ['#projects', 'Projects'],
+  ['#simulations', 'Try it'],
   ['#skills', 'Skills'],
   ['#contact', 'Contact'],
 ] as const

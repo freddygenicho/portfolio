@@ -5,6 +5,7 @@ import { ArrowDown, Mail, MapPin } from 'lucide-react'
 import { RouteSimulator } from './RouteSimulator'
 import { prefersReducedMotion, useScrollTo } from '../lib/smooth'
 import { contact } from '../data'
+import { homeFibre } from '../flows'
 
 gsap.registerPlugin(SplitText)
 
@@ -59,7 +60,7 @@ export function Hero() {
         <MapPin className="size-4" aria-hidden /> Nairobi, Kenya (GMT+3). Open to remote, hybrid and on-site roles.
       </p>
       <div className="hero-fade mt-12">
-        <RouteSimulator autoPlay={ready} />
+        <RouteSimulator flow={homeFibre} autoPlay={ready} />
       </div>
     </div>
   )

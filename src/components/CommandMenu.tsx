@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { motion } from 'framer-motion'
-import { Briefcase, Copy, CornerDownLeft, FolderOpen, Mail, Moon, Search, Sparkles, User, Wrench } from 'lucide-react'
+import { Briefcase, Copy, CornerDownLeft, FolderOpen, Mail, Moon, Play, Search, Sparkles, User, Wrench } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 import { contact } from '../data'
 import { useScrollTo } from '../lib/smooth'
@@ -21,6 +21,7 @@ export function CommandMenu({ open, onOpenChange, toggleTheme }: { open: boolean
       { id: 'about', label: 'About', hint: 'Section', Icon: User, run: go('#about') },
       { id: 'experience', label: 'Experience', hint: 'Section', Icon: Briefcase, run: go('#experience') },
       { id: 'projects', label: 'Selected projects', hint: 'Section', Icon: FolderOpen, run: go('#projects') },
+      { id: 'simulations', label: 'Run the systems I built', hint: 'Section', Icon: Play, run: go('#simulations') },
       { id: 'skills', label: 'What I work with', hint: 'Section', Icon: Wrench, run: go('#skills') },
       { id: 'contact', label: 'Contact', hint: 'Section', Icon: Mail, run: go('#contact') },
       { id: 'email', label: 'Email Fredrick', hint: 'Action', Icon: Mail, run: () => (window.location.href = `mailto:${contact.email}`) },

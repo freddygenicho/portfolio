@@ -6,6 +6,7 @@ import { About } from './components/About'
 import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
+import { Simulations } from './components/Simulations'
 import { Contact } from './components/Contact'
 import { CommandMenu } from './components/CommandMenu'
 
@@ -53,6 +54,9 @@ export default function App() {
         </div>
         <div className="border-t border-rule">
           <Projects />
+        </div>
+        <div className="border-t border-rule">
+          <Simulations />
         </div>
         <div className="border-t border-rule">
           <Skills />
