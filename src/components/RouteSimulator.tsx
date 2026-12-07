@@ -47,17 +47,18 @@ export function RouteSimulator({ flow, autoPlay = false, heading: Heading = 'h2'
   const [status, setStatus] = useState(() => idleFor(flow))
   const [log, setLog] = useState<{ id: number; text: string; tone: Tone }[]>([])
   const [running, setRunning] = useState(false)
+  const [tip, setTip] = useState<string | null>(null)
   const packet = useRef<SVGCircleElement>(null)
   const tl = useRef<gsap.core.Timeline | null>(null)
   const started = useRef(false)
 
   const W = narrow ? 320 : 232 + (n - 1) * 256
-  const H = narrow ? 132 + (n - 1) * 136 : 190
-  const box = narrow ? { w: 268, h: 84 } : { w: 206, h: 92 }
+  const H = narrow ? 84 + (n - 1) * 96 : 190
+  const box = narrow ? { w: 280, h: 68 } : { w: 206, h: 92 }
   const pos = useCallback(
     (id: string) => {
       const i = NODES.findIndex((n) => n.id === id)
-      return narrow ? { x: 160, y: 66 + i * 136 } : { x: 116 + i * 256, y: 95 }
+      return narrow ? { x: 160, y: 42 + i * 96 } : { x: 116 + i * 256, y: 95 }
     },
     [narrow, NODES],
   )
@@ -120,19 +121,19 @@ export function RouteSimulator({ flow, autoPlay = false, heading: Heading = 'h2'
           <Heading className="text-lg font-bold">{flow.title}</Heading>
           <p className="max-w-[60ch] text-sm text-slate">{flow.intro}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <ToggleGroup.Root
             type="single"
             value={scenario}
             onValueChange={(v) => v && setScenario(v)}
             aria-label="Scenario"
-            className="flex flex-wrap rounded-3xl border border-rule bg-paper p-1"
+            className="flex max-w-full overflow-x-auto rounded-full border border-rule bg-paper p-1 [scrollbar-width:none]"
           >
             {keys.map((k) => (
               <ToggleGroup.Item
                 key={k}
                 value={k}
-                className="rounded-full px-3 py-1.5 text-sm font-medium text-slate transition-colors hover:text-ink data-[state=on]:bg-ink data-[state=on]:text-paper"
+                className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium sm:py-1.5 text-slate transition-colors hover:text-ink data-[state=on]:bg-ink data-[state=on]:text-paper"
               >
                 {flow.scenarios[k].label}
               </ToggleGroup.Item>
@@ -169,9 +170,9 @@ export function RouteSimulator({ flow, autoPlay = false, heading: Heading = 'h2'
             const p = pos(node.id)
             const s = statusStyle[status[node.id]]
             return (
-              <HoverCard.Root key={node.id} openDelay={120} closeDelay={80}>
+              <HoverCard.Root key={node.id} openDelay={120} closeDelay={80} open={tip === node.id} onOpenChange={(o) => setTip((t) => (o ? node.id : t === node.id ? null : t))}>
                 <HoverCard.Trigger asChild>
-                  <g tabIndex={0} className="cursor-help outline-none [&:focus-visible_rect]:stroke-[var(--carbon)]" aria-label={`${node.title}: ${node.about}`}>
+                  <g tabIndex={0} onClick={() => setTip(node.id)} className="cursor-help outline-none [&:focus-visible_rect]:stroke-[var(--carbon)]" aria-label={`${node.title}: ${node.about}`}>
                     <rect
                       x={p.x - box.w / 2} y={p.y - box.h / 2} width={box.w} height={box.h} rx={14}
                       fill={s.fill} stroke={s.stroke} strokeWidth={2}
@@ -184,7 +185,7 @@ export function RouteSimulator({ flow, autoPlay = false, heading: Heading = 'h2'
                 </HoverCard.Trigger>
                 <HoverCard.Portal>
                   <HoverCard.Content
-                    side={narrow ? 'right' : 'bottom'}
+                    side="bottom"
                     sideOffset={8}
                     collisionPadding={12}
                     className="z-50 max-w-64 rounded-xl border border-rule bg-panel p-3 text-sm text-ink shadow-lg data-[state=open]:animate-in"

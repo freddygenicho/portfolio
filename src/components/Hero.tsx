@@ -40,17 +40,17 @@ export function Hero() {
         <p className="hero-fade max-w-[40ch] text-xl leading-relaxed text-ink/90 sm:text-2xl">
           Senior backend and integration engineer. I build the Java services that carry payments between telecom, billing and banking systems, and keep them up.
         </p>
-        <div className="hero-fade flex flex-wrap gap-3">
+        <div className="hero-fade flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${contact.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-paper transition-opacity hover:opacity-85"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 sm:py-3 font-semibold text-paper transition-opacity hover:opacity-85"
           >
             <Mail className="size-4" aria-hidden /> Email me
           </a>
           <button
             type="button"
             onClick={() => scrollTo('#experience')}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-5 py-3 font-semibold transition-colors hover:bg-panel"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-5 py-3.5 sm:py-3 font-semibold transition-colors hover:bg-panel"
           >
             <ArrowDown className="size-4" aria-hidden /> See my experience
           </button>

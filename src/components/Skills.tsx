@@ -69,7 +69,7 @@ export function Skills() {
           </motion.ul>
         </LayoutGroup>
 
-        <div className="rounded-2xl border border-rule bg-panel p-6" aria-live="polite">
+        <div className="order-first min-h-36 rounded-2xl border border-rule bg-panel p-5 sm:p-6 lg:order-none" aria-live="polite">
           <AnimatePresence mode="wait">
             {skill ? (
               <motion.div key={skill.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>

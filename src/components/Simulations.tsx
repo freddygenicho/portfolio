@@ -7,7 +7,7 @@ export function Simulations() {
     <Section
       id="simulations"
       title="Run the systems I built"
-      intro="Two more flows from Viusasa: streaming video to viewers on any network, and taking their money through five payment providers. Hover a step to see what it does."
+      intro="Two more flows from Viusasa: streaming video to viewers on any network, and taking their money through five payment providers. Hover or tap a step to see what it does."
     >
       <div className="space-y-8">
         <RouteSimulator flow={vod} heading="h3" />

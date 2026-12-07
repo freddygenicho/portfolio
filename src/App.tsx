@@ -66,7 +66,7 @@ export default function App() {
       <footer className="bg-ink pb-10 text-paper/60">
         <div className="mx-auto flex w-[min(1180px,100%-2.5rem)] flex-wrap justify-between gap-3 border-t border-paper/15 pt-6 text-sm">
           <span>Fredrick Ochieng, Nairobi, Kenya</span>
-          <span>Press {navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl K'} to jump anywhere</span>
+          <span className="hidden [@media(pointer:fine)]:inline">Press {navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl K'} to jump anywhere</span>
         </div>
       </footer>
       <CommandMenu open={menu} onOpenChange={setMenu} toggleTheme={toggleTheme} />

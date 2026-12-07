@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as Tabs from '@radix-ui/react-tabs'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check } from 'lucide-react'
@@ -7,16 +7,24 @@ import { jobs } from '../data'
 
 export function Experience() {
   const [active, setActive] = useState(jobs[0].id)
+  const list = useRef<HTMLDivElement>(null)
+  const first = useRef(true)
+
+  // On phones the roles scroll sideways: keep the chosen one in view.
+  useEffect(() => {
+    if (first.current) return void (first.current = false)
+    list.current?.querySelector('[data-state=active]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [active])
 
   return (
-    <Section id="experience" title="Experience" intro="Pick a role to see what I did there. Arrow keys move between them.">
+    <Section id="experience" title="Experience" intro={<>Pick a role to see what I did there.<span className="hidden [@media(pointer:fine)]:inline"> Arrow keys move between them.</span></>}>
       <Tabs.Root value={active} onValueChange={setActive} orientation="vertical" className="grid gap-8 md:grid-cols-[17rem_minmax(0,1fr)]">
-        <Tabs.List aria-label="Roles" className="relative flex gap-2 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:border-l-2 md:border-rule md:pb-0">
+        <Tabs.List ref={list} aria-label="Roles" className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:snap-none md:flex-col md:overflow-visible md:border-l-2 md:border-rule md:px-0 md:pb-0">
           {jobs.map((j) => (
             <Tabs.Trigger
               key={j.id}
               value={j.id}
-              className="group relative shrink-0 rounded-lg px-4 py-3 text-left transition-colors hover:bg-panel data-[state=active]:bg-panel md:rounded-l-none"
+              className="group relative shrink-0 snap-start rounded-lg border border-rule px-4 py-3 text-left transition-colors hover:bg-panel data-[state=active]:border-carbon data-[state=active]:bg-panel md:rounded-l-none md:border-0"
             >
               {active === j.id && (
                 <motion.span
@@ -31,7 +39,7 @@ export function Experience() {
           ))}
         </Tabs.List>
 
-        <div className="min-h-[22rem]">
+        <div className="md:min-h-[22rem]">
           <AnimatePresence mode="wait">
             {jobs
               .filter((j) => j.id === active)

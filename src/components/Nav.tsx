@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { Command, Moon, Sun } from 'lucide-react'
 import { useScrollTo } from '../lib/smooth'
+import { MobileMenu } from './MobileMenu'
 
 const links = [
   ['#about', 'About'],
@@ -80,21 +81,19 @@ export function Nav({ dark, toggleTheme, openMenu }: { dark: boolean; toggleThem
             <button
               type="button"
               onClick={openMenu}
-              className="hidden items-center gap-2 rounded-full border border-rule px-3 py-1.5 text-sm text-slate transition-colors hover:border-ink hover:text-ink sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-rule px-3 py-1.5 text-sm text-slate transition-colors hover:border-ink hover:text-ink md:inline-flex"
             >
               <Command className="size-3.5" aria-hidden /> Jump to
               <kbd className="rounded bg-panel px-1.5 text-xs">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
             </button>
-            <div className="sm:hidden">
-              <IconButton label="Jump to a section" onClick={openMenu}>
-                <Command className="size-4" aria-hidden />
-              </IconButton>
-            </div>
+            <MobileMenu links={links} active={active} dark={dark} toggleTheme={toggleTheme} />
+            <div className="hidden md:block">
             <IconButton label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggleTheme}>
               <motion.span key={dark ? 'sun' : 'moon'} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} transition={{ duration: 0.3 }}>
                 {dark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
               </motion.span>
             </IconButton>
+            </div>
           </div>
         </div>
       </header>
