@@ -1,0 +1,108 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Bank passbook: mint ledger paper, teal ledger ink, carbon-copy blue */
+  --paper: #e6eeea;
+  --panel: #f3f7f5;
+  --ink: #0f2e35;
+  --slate: #4c6670;
+  --rule: #bfd0cb;
+  --ledger: #d3e0db;
+  --carbon: #2945a8;
+  --carbon-soft: #dfe5f6;
+  --on-carbon: #f3f7f5;
+  /* Status only */
+  --green: #1f6b4f;
+  --green-soft: #d5eadf;
+  --amber: #9a6a0e;
+  --amber-soft: #f3e7c9;
+  --red: #b8321e;
+  --red-soft: #f6dcd5;
+  --scrim: rgb(15 46 53 / 0.55);
+}
+
+.dark,
+.night {
+  /* Night ledger; .night applies it to one block in either theme */
+  --paper: #0e2228;
+  --panel: #143039;
+  --ink: #e3eeea;
+  --slate: #94b0b4;
+  --rule: #2a4a52;
+  --ledger: #183740;
+  --carbon: #93a8ff;
+  --carbon-soft: #1f2f5c;
+  --on-carbon: #0e2228;
+  --green: #62c49a;
+  --green-soft: #173a2f;
+  --amber: #e2b25a;
+  --amber-soft: #3a2f16;
+  --red: #f0806a;
+  --red-soft: #3f211b;
+  --scrim: rgb(5 16 19 / 0.7);
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --color-carbon: var(--carbon);
+  --color-carbon-soft: var(--carbon-soft);
+  --color-on-carbon: var(--on-carbon);
+  --color-ledger: var(--ledger);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+::selection { background: var(--carbon); color: var(--on-carbon); }
+
+:focus-visible {
+  outline: 3px solid var(--carbon);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a.link {
+  text-decoration: underline;
+  text-decoration-color: var(--carbon);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+a.link:hover { color: var(--carbon); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* SplitText char masks clip descenders at tight leading; give them room */
+.hero-name div {
+  padding-bottom: 0.26em;
+  margin-bottom: -0.26em;
+}
+
+/* Passbook ruling behind the payment route */
+.ledger-ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--ledger) 31px 32px);
+}
